@@ -1,110 +1,230 @@
+```html
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#101010">
   <title>Ritualist Records — Official Website</title>
   <meta name="description" content="Ritualist Records. Independent electronic music. Coming soon.">
+
   <style>
-    :root { --ink: #111; --paper: #fff; --muted: #777; }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; background: var(--paper); color: var(--ink); }
-    body { font-family: Georgia, "Times New Roman", serif; overflow: hidden; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: #fff;
+      color: #111;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      overflow: hidden;
+    }
+
     .screen {
-      position: fixed; inset: 0; display: grid; place-items: center;
-      opacity: 0; visibility: hidden; transition: opacity 850ms ease, visibility 850ms;
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 850ms ease, visibility 850ms;
       background: #fff;
     }
-    .screen.active { opacity: 1; visibility: visible; }
-    #intro { background: #101010; color: #fff; }
-    .intro-inner, .welcome-inner, .final-inner {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 28px;
+
+    .screen.active {
+      opacity: 1;
+      visibility: visible;
     }
-    .wordmark { font-size: clamp(25px, 5vw, 42px); letter-spacing: .22em; margin: 0 0 34px .22em; font-weight: 400; }
-    .sigil {
-      width: 74px; height: 74px; border: 1px solid rgba(255,255,255,.8);
-      border-radius: 50%; display: grid; place-items: center; position: relative;
-      animation: spin 2.8s linear infinite;
+
+    /* INTRO */
+    #intro {
+      background: #101010;
+      color: white;
     }
-    .sigil::before, .sigil::after {
-      content: ""; position: absolute; width: 48px; height: 48px;
-      border: 1px solid rgba(255,255,255,.7); transform: rotate(45deg);
+
+    .intro-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      perspective: 900px;
     }
-    .sigil::after { width: 25px; height: 25px; transform: rotate(0deg); }
-    .sigil span { font: 20px Georgia, serif; z-index: 1; }
-    .micro { margin-top: 30px; font: 9px/1.5 Arial, sans-serif; letter-spacing: .28em; color: #aaa; }
-    #welcome { background: #111; color: white; }
-    .welcome-title { font-size: clamp(20px, 4vw, 34px); letter-spacing: .16em; font-weight: 400; margin: 0 0 18px .16em; }
-    .welcome-sub { font: 10px Arial, sans-serif; letter-spacing: .25em; color: #aaa; }
-    #coming { background: #fff; color: #111; }
-    .final-inner { width: 100%; min-height: 100%; gap: 24px; }
+
+    .intro-icon {
+      width: min(75vw, 75vh);
+      height: min(75vw, 75vh);
+      object-fit: contain;
+      display: block;
+      transform-style: preserve-3d;
+      backface-visibility: visible;
+      animation: horizontalSpin 3s linear infinite;
+    }
+
+    @keyframes horizontalSpin {
+      from {
+        transform: rotateY(0deg);
+      }
+      to {
+        transform: rotateY(360deg);
+      }
+    }
+
+    /* WELCOME */
+    #welcome {
+      background: #111;
+      color: white;
+    }
+
+    .welcome-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+    }
+
+    .welcome-title {
+      font-size: clamp(20px, 4vw, 34px);
+      letter-spacing: .16em;
+      font-weight: 400;
+      margin: 0 0 18px .16em;
+    }
+
+    .welcome-sub {
+      font: 10px Arial, sans-serif;
+      letter-spacing: .25em;
+      color: #aaa;
+    }
+
+    /* COMING SOON */
+    #coming {
+      background: #fff;
+      color: #111;
+    }
+
+    .final-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+      min-height: 100%;
+      padding: 28px;
+      gap: 24px;
+    }
+
+    /* RECORD SLEEVE */
     .sleeve {
-      width: min(62vw, 360px); aspect-ratio: 1 / 1; position: relative;
-      background: #f8f8f6; border: 1px solid #dededb; overflow: hidden;
-      box-shadow: 0 16px 48px rgba(0,0,0,.08);
-      display: grid; place-items: center;
+      width: min(80vw, 500px);
+      height: auto;
+      aspect-ratio: auto;
+      position: relative;
+      overflow: visible;
+      display: block;
       animation: sleeveSpin 22s linear infinite;
     }
-    .sleeve::before {
-      content: ""; position: absolute; inset: 9%; border: 1px solid #111;
-      border-radius: 50%;
+
+    .sleeve img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
     }
-    .sleeve::after {
-      content: ""; position: absolute; width: 20%; aspect-ratio: 1;
-      border: 1px solid #111; border-radius: 50%;
+
+    .final-title {
+      font-size: clamp(18px, 3vw, 25px);
+      letter-spacing: .22em;
+      font-weight: 400;
+      margin: 0 0 2px .22em;
     }
-    .sleeve-mark { position: relative; z-index: 1; text-align: center; }
-    .sleeve-mark strong { display: block; font-size: clamp(16px, 3vw, 25px); letter-spacing: .18em; font-weight: 400; }
-    .sleeve-mark small { display: block; margin-top: 8px; font: 7px Arial, sans-serif; letter-spacing: .28em; }
-    .final-title { font-size: clamp(18px, 3vw, 25px); letter-spacing: .22em; font-weight: 400; margin: 0 0 2px .22em; }
-    .coming-soon { font: 10px Arial, sans-serif; letter-spacing: .32em; color: #666; margin-left: .32em; }
-    .footer { position: fixed; bottom: 24px; left: 0; right: 0; text-align: center; font: 8px Arial, sans-serif; letter-spacing: .2em; color: #aaa; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes sleeveSpin { to { transform: rotate(360deg); } }
+
+    .coming-soon {
+      font: 10px Arial, sans-serif;
+      letter-spacing: .32em;
+      color: #666;
+      margin-left: .32em;
+    }
+
+    .footer {
+      position: fixed;
+      bottom: 24px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font: 8px Arial, sans-serif;
+      letter-spacing: .2em;
+      color: #aaa;
+    }
+
+    @keyframes sleeveSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 30s !important; transition-duration: .01ms !important; }
+      .intro-icon {
+        animation-duration: 30s;
+      }
+
+      .sleeve {
+        animation-duration: 30s;
+      }
     }
   </style>
 </head>
+
 <body>
   <main>
-    <section class="screen active" id="intro" aria-label="Ritualist Records intro">
+
+    <section class="screen active" id="intro">
       <div class="intro-inner">
-        <h1 class="wordmark">RITUALIST</h1>
-        <div class="sigil" aria-hidden="true"><span>R</span></div>
-        <div class="micro">INITIALISING</div>
+        <img
+          class="intro-icon"
+          src="ritualist-icon.png"
+          alt="Ritualist Records"
+        >
       </div>
     </section>
 
-    <section class="screen" id="welcome" aria-label="Welcome">
+    <section class="screen" id="welcome">
       <div class="welcome-inner">
         <h2 class="welcome-title">WELCOME TO RITUALIST RECORDS</h2>
         <div class="welcome-sub">INDEPENDENT ELECTRONIC MUSIC</div>
       </div>
     </section>
 
-    <section class="screen" id="coming" aria-label="Coming soon">
+    <section class="screen" id="coming">
       <div class="final-inner">
-        <div class="sleeve" aria-label="Rotating placeholder record sleeve">
-          <div class="sleeve-mark">
-            <strong>RITUALIST</strong>
-            <small>RECORDS · EST. MMXXVI</small>
-          </div>
+        <div class="sleeve">
+          <img
+            src="ritualist-sleeve.png"
+            alt="Ritualist Records release artwork"
+          >
         </div>
+
         <h2 class="final-title">RITUALIST RECORDS</h2>
         <div class="coming-soon">COMING SOON</div>
       </div>
+
       <div class="footer">INDEPENDENT HOUSE MUSIC</div>
     </section>
+
   </main>
+
   <script>
     const intro = document.getElementById("intro");
     const welcome = document.getElementById("welcome");
     const coming = document.getElementById("coming");
 
-    // Five-second opening sequence, then a brief welcome, then the landing page.
     window.setTimeout(() => {
       intro.classList.remove("active");
       welcome.classList.add("active");
@@ -117,3 +237,4 @@
   </script>
 </body>
 </html>
+```
